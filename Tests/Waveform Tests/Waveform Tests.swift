@@ -70,6 +70,34 @@ extension `Waveform Tests` {
     }
 
     @Suite
+    struct Exactness {
+        @Test
+        func `The triangle, the sawtooth and the square are the ideal shapes, with no band limit`() {
+            #expect(Waveform.square.value(at: 0.5.nextDown) == 1.0)
+            #expect(Waveform.square.value(at: 0.5) == -1.0)
+            #expect(Waveform.sawtooth.value(at: 0.5) == -1.0)
+            #expect(Waveform.sawtooth.value(at: 0.5.nextDown) == 2 * 0.5.nextDown)
+            #expect(Waveform.triangle.value(at: 0.25.nextDown) == 4 * 0.25.nextDown)
+            #expect(Waveform.triangle.value(at: 0.25.nextUp) == 2 - 4 * 0.25.nextUp)
+        }
+
+        @Test
+        func `The triangle, the sawtooth and the square use only exact arithmetic`() {
+            for step in 0..<1024 {
+                let phase = Double(step) / 1024
+                let quarters = Double(step) / 256
+                let triangle: Double = step < 256 ? quarters : step < 768 ? 2 - quarters : quarters - 4
+                let sawtooth: Double = step < 512 ? quarters / 2 : quarters / 2 - 2
+                #expect(Waveform.triangle.value(at: phase) == triangle)
+                #expect(Waveform.sawtooth.value(at: phase) == sawtooth)
+                #expect(Waveform.triangle.value(at: Float(phase)) == Float(triangle))
+                #expect(Waveform.sawtooth.value(at: Float(phase)) == Float(sawtooth))
+                #expect(Waveform.square.value(at: Float(phase)) == (step < 512 ? 1 : -1))
+            }
+        }
+    }
+
+    @Suite
     struct Period {
         @Test
         func `A whole number of cycles later the value is the same`() {
