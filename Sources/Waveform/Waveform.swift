@@ -1,4 +1,5 @@
-@frozen public enum Waveform: Hashable, Sendable, CaseIterable {
+// UNFROZEN: a list of kinds that will grow
+public enum Waveform: Hashable, Sendable, CaseIterable {
     case sine
     case triangle
     case sawtooth
