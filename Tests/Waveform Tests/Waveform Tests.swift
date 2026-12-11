@@ -2,7 +2,7 @@ import Foundation
 import Testing
 public import Waveform
 
-extension Double: @retroactive Trigonometry.Circular {
+extension Swift::Double: Trigonometry.Circular {
     public static func sin(_ x: Double) -> Double { Foundation.sin(x) }
     public static func cos(_ x: Double) -> Double { Foundation.cos(x) }
     public static func tan(_ x: Double) -> Double { Foundation.tan(x) }
@@ -15,7 +15,6 @@ extension Double: @retroactive Trigonometry.Circular {
 enum `Waveform Tests` {}
 
 extension `Waveform Tests` {
-    /// Phases in sixty-fourths of a cycle over three cycles either side of zero: every one is exact in binary.
     fileprivate static let phases: [Double] = (-192...192).map { Double($0) / 64 }
 }
 

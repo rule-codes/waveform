@@ -1,27 +1,17 @@
-/// The shape of one cycle of a periodic wave, as a function of phase.
-///
-/// Phase is counted in cycles: phase 0 and phase 1 are the same point of the wave.
-/// Every shape stays within -1 and 1 and starts its cycle at zero, going up.
-public enum Waveform: Hashable, Sendable, CaseIterable {
-    /// sin(2π × phase).
+@frozen public enum Waveform: Hashable, Sendable, CaseIterable {
     case sine
-    /// Up from 0 to 1 over the first quarter, down to -1 over the middle half, back up to 0.
     case triangle
-    /// Up from 0 to 1 over the first half, then from -1 back up to 0.
     case sawtooth
-    /// 1 over the first half of the cycle, -1 over the second.
     case square
 }
 
 extension Waveform {
-    /// The part of `phase` within its cycle, from 0 up to but not at 1.
     @inlinable
     public static func cycle<Scalar: BinaryFloatingPoint>(of phase: Scalar) -> Scalar {
         let part = phase - phase.rounded(.down)
         return part < 1 ? part : 0
     }
 
-    /// The wave's value at `phase`, in cycles. A phase that is not finite gives a value that is not a number.
     @inlinable
     public func value<Scalar: BinaryFloatingPoint & Trigonometry.Circular>(at phase: Scalar) -> Scalar {
         guard phase.isFinite else { return .nan }
