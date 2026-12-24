@@ -4,6 +4,13 @@ Use this package when you need the height of a periodic wave at a point of its c
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/waveform", branch: "main")`
+- `.product(name: "Waveform", package: "waveform")`
+
 ## Products
 
 - `Waveform` (library)
